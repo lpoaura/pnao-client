@@ -6,6 +6,10 @@ on:
   push:
     branches: [main]
   workflow_call:
+    outputs:
+      run_id:
+        description: 'Run ID of this workflow call'
+        value: ${{ github.run_id }}
 
 permissions:
   contents: read

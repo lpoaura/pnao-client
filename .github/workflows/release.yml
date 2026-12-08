@@ -70,10 +70,11 @@ jobs:
   #   permissions:
   #     id-token: write
   #   steps:
-  #     - uses: actions/download-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+  #     - uses: actions/download-artifact@v4
   #       with:
   #         name: distributions
   #         path: dist
+  #         run-id: ${{ needs.ci.outputs.run_id }}
   #     - name: Publish verified distributions
   #       uses: pypa/gh-action-pypi-publish@release/v1
 
@@ -85,10 +86,11 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/download-artifact@v4
         with:
           name: distributions
           path: dist
+          run-id: ${{ needs.ci.outputs.run_id }}
       - name: Create release and attach distributions
         env:
           GH_TOKEN: ${{ github.token }}
