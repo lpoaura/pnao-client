@@ -1,0 +1,35 @@
+{
+    "name": "pnao-client",
+    "dockerComposeFile": [
+        "docker-compose.yml"
+    ],
+    "service": "app",
+    "workspaceFolder": "/workspace",
+    "shutdownAction": "stopCompose",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "charliermarsh.ruff",
+                "ms-azuretools.vscode-docker",
+                "yzhang.markdown-all-in-one"
+            ],
+            "settings": {
+                "python-envs.defaultEnvManager": "ms-python.python:poetry",
+                "python-envs.defaultPackageManager": "ms-python.python:poetry",
+                "python.testing.pytestEnabled": true,
+                "python.testing.unittestEnabled": false,
+                "ruff.enable": true,
+                "ruff.format.args": [],
+                "editor.formatOnSave": true
+            }
+        }
+    },
+    "postCreateCommand": "poetry install --no-interaction && pre-commit install",
+    "postStartCommand": "poetry run pnao --help",
+    "forwardPorts": [
+        "${localEnv:PGHOSTPORT:5432}"
+    ],
+    "remoteUser": "vscode"
+}
