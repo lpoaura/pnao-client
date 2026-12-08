@@ -22,6 +22,12 @@ repos:
         language: system
         pass_filenames: false
         always_run: true
+      - id: sqruff-fix
+        name: Sqruff format
+        entry: poetry run sqruff fix .
+        language: system
+        pass_filenames: false
+        always_run: true
       - id: pytest
         name: Tests and coverage (100%)
         entry: poetry run pytest --cov=pnao_client --cov-branch --cov-report=term-missing --cov-fail-under=100

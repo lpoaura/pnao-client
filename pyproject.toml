@@ -1,7 +1,6 @@
-
 [tool.poetry]
 name = "pnao-client"
-version = "0.2.0"
+version = "0.3.0"
 description = "Client PNAO for PostgreSQL"
 readme = "README.md"
 authors = ["lpofredc <frederic.cloitre@lpo.fr>"]
@@ -10,20 +9,21 @@ packages = [{ include = "pnao_client" }]
 
 [tool.poetry.dependencies]
 python = "^3.12"
-requests = "^2.32"
-sqlalchemy = "^2.0"
-psycopg2-binary = "^2.9"
-alembic = "^1.13"
-python-dotenv = "^1.0"
+requests = "^2.34"
+sqlalchemy = "^2.1"
+psycopg = {version = "^3.2", extras = ["binary"]}
+alembic = "^1.20"
+python-dotenv = "^1.2"
 
 [tool.poetry.group.dev.dependencies]
-pytest = ">=8,<10"
+pytest = ">=9,<10"
 pytest-cov = "^4.1"
-ruff = "^0.16.9"
+ruff = "^0.16.10"
 pre-commit = "^4.7.0"
+sqruff = "^0.44.0"
 
 [tool.poetry.group.docs.dependencies]
-sphinx = "^7.2"
+sphinx = "^7.4"
 myst-parser = "^2.0"
 sphinx-rtd-theme = "^2.0"
 
@@ -40,3 +40,7 @@ line-length = 88
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.sqruff]
+dialect = "postgres"
+exclude_rules = ["LT05", "AL03"]
