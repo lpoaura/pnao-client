@@ -10,6 +10,7 @@ Cette application est un client pour l'application GeoMatika qui permet le t√©l√
 
 ```{toctree}
 usage
+docker
 api
 changelog
 contributing
