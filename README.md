@@ -44,6 +44,41 @@ Lancer le téléchargement des données depuis l'API
 poetry run pnao fetch
 ```
 
+## Docker
+
+### Prérequis
+
+- Docker et Docker Compose installés.
+- Un fichier `.env` à la racine du projet (copié depuis `.env.sample` et renseigné).
+
+### Utilisation avec Docker Compose
+
+Lancer la base PostgreSQL/PostGIS et appliquer les migrations :
+
+```bash
+docker compose run --rm pnao upgradedb
+```
+
+Télécharger et importer les données PNAO :
+
+```bash
+docker compose run --rm pnao fetch
+```
+
+### Utilisation avec une image Docker seule
+
+Construire l'image :
+
+```bash
+docker build -t pnao-client .
+```
+
+Exécuter une commande (ex. `upgradedb` ou `fetch`) :
+
+```bash
+docker run --rm --env-file .env pnao-client upgradedb
+```
+
 ## Documentation
 La documentation HTML est publiée automatiquement sur GitHub Pages.
 

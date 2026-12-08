@@ -1,0 +1,40 @@
+services:
+  pnao:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://postgres:postgres@db:5432/pnao?sslmode=disable&application_name=pnao_client}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - pnao-network
+    restart: "no"
+
+  db:
+    image: postgis/postgis:19-3.7
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-pnao}
+    ports:
+      - "${PGHOSTPORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - pnao-network
+
+volumes:
+  pgdata:
+
+networks:
+  pnao-network:
+    driver: bridge

@@ -25,4 +25,4 @@ def block_external_services(monkeypatch):
         pytest.fail("Unit tests must not access HTTP services or PostgreSQL")
 
     monkeypatch.setattr("requests.sessions.Session.request", unexpected_call)
-    monkeypatch.setattr("psycopg2.connect", unexpected_call)
+    monkeypatch.setattr("psycopg.connect", unexpected_call)
