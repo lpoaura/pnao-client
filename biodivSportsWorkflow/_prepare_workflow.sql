@@ -144,3 +144,5 @@ jfseguin@pnr.corsica</p>'
     , structure_id
     = (SELECT id FROM authent_structure WHERE name LIKE 'PNR de Corse')
 WHERE managed_areas.name LIKE 'Corse';
+
+COMMIT;
