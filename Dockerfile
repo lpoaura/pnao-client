@@ -9,7 +9,7 @@ ENV PIP_NO_CACHE_DIR=1 \
 
 RUN pip install --no-cache-dir poetry==2.3.2
 
-WORKDIR /build
+WORKDIR /app
 
 COPY pyproject.toml poetry.lock ./
 RUN poetry install --only main --no-root
@@ -34,8 +34,8 @@ RUN apt-get update \
 
 WORKDIR /app
 
-COPY --from=builder --chown=pnao:pnao /build/.venv /app/.venv
-COPY --from=builder --chown=pnao:pnao /build/pnao_client /app/pnao_client
+COPY --from=builder --chown=pnao:pnao /app/.venv /app/.venv
+COPY --from=builder --chown=pnao:pnao /app/pnao_client /app/pnao_client
 COPY --chown=pnao:pnao alembic.ini /app/alembic.ini
 
 USER pnao
